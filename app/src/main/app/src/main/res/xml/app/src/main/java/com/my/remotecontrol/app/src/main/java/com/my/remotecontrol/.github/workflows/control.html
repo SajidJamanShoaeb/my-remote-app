@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PC to Phone Remote Control</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; background: #1e1e1e; color: white; }
+        button { padding: 15px 25px; font-size: 16px; margin: 10px; cursor: pointer; border-radius: 8px; border: none; background: #007bff; color: white; }
+        input { padding: 10px; width: 80px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h2>My Old Phone Remote Panel</h2>
+    <button onclick="sendCommand({action: 'torch_on'})">Torch ON</button>
+    <button onclick="sendCommand({action: 'torch_off'})">Torch OFF</button>
+    <br><br>
+    <h3>Screen Tap Control</h3>
+    X: <input type="number" id="xVal" value="500">
+    Y: <input type="number" id="yVal" value="800">
+    <button onclick="sendTap()">Send Tap</button>
+
+    <script>
+        // আপনার Firebase Realtime Database URL এখানে বসান (শেষে .json থাকবে)
+        const dbUrl = "https://firebaseio.com";
+
+        function sendCommand(data) {
+            fetch(dbUrl, {
+                method: 'PUT',
+                body: JSON.stringify(data)
+            }).then(() => alert("Command Sent!"));
+        }
+
+        function sendTap() {
+            const x = parseInt(document.getElementById('xVal').value);
+            const y = parseInt(document.getElementById('yVal').value);
+            sendCommand({action: 'tap', x: x, y: y});
+        }
+    </script>
+</body>
+</html>
